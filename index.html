@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Dhruv Lakhera — Motion Designer & Marketing Strategist</title>
-<meta name="description" content="Motion Designer & Marketing Strategist. YC-backed. 5 years building brand systems that drive revenue."/>
+<title>Dhruv Lakhera — Business is a nature thing.</title>
+<meta name="description" content="Founder-minded, with six years in motion and AI video. Business is a nature thing: volume over perfection, seasons, fire, roots. Built a personal branding agency from zero; worked inside YC-backed startups."/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet"/>
@@ -41,6 +41,7 @@ body{
   -webkit-font-smoothing:antialiased;
   -moz-osx-font-smoothing:grayscale;
 }
+a:focus-visible{outline:1px solid var(--accent);outline-offset:3px}
 
 /* ── PROGRESS BAR ── */
 #progress-bar{position:fixed;top:0;left:0;height:1px;background:var(--accent);width:0%;z-index:200;transition:width .05s linear}
@@ -67,24 +68,6 @@ nav.scrolled{border-color:var(--border);background:rgba(8,8,8,.92);backdrop-filt
   display:flex;flex-direction:column;justify-content:flex-end;
   padding:0 3rem 5rem;overflow:hidden;
 }
-
-/* giant BG word */
-.hero-ghost{
-  position:absolute;top:50%;left:50%;
-  transform:translate(-50%,-50%);
-  font-family:var(--font-display);
-  font-size:clamp(100px,22vw,300px);
-  font-weight:100;
-  color:rgba(255,255,255,.012);
-  letter-spacing:.12em;
-  white-space:nowrap;
-  pointer-events:none;user-select:none;
-  text-transform:uppercase;
-}
-
-
-
-/* HERO TEXT */
 .hero-eyebrow{
   font-family:var(--font-mono);font-size:10px;font-weight:400;
   color:var(--accent);letter-spacing:.22em;text-transform:uppercase;
@@ -100,16 +83,17 @@ nav.scrolled{border-color:var(--border);background:rgba(8,8,8,.92);backdrop-filt
   opacity:0;animation:fadeUp .9s .5s forwards;
 }
 .hero-bottom{
-  display:flex;align-items:flex-end;justify-content:space-between;
+  display:flex;align-items:flex-end;justify-content:space-between;gap:3rem;
   opacity:0;animation:fadeUp .8s .7s forwards;
 }
 .hero-desc{
-  max-width:380px;
-  font-family:var(--font-mono);font-size:12px;font-weight:300;
+  max-width:540px;
+  font-family:var(--font-mono);font-size:13px;font-weight:300;
   color:var(--muted);line-height:1.9;letter-spacing:.01em;
 }
 .hero-desc strong{color:var(--muted2);font-weight:400}
-.hero-actions{display:flex;flex-direction:column;align-items:flex-end;gap:.75rem}
+.hero-desc .q{color:var(--accent-light);font-weight:400}
+.hero-actions{display:flex;flex-direction:column;align-items:flex-end;gap:.75rem;flex-shrink:0}
 
 /* scroll indicator */
 .scroll-ind{
@@ -152,15 +136,14 @@ nav.scrolled{border-color:var(--border);background:rgba(8,8,8,.92);backdrop-filt
   padding-top:1.75rem;
   border-top:1px solid var(--border);
   flex-wrap:wrap;
+  opacity:0;animation:fadeUp .8s .9s forwards;
 }
 .hero-ai-label{
   font-family:var(--font-mono);font-size:9px;font-weight:400;
   color:var(--muted);letter-spacing:.2em;text-transform:uppercase;
   white-space:nowrap;flex-shrink:0;
 }
-.hero-ai-tools{
-  display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;
-}
+.hero-ai-tools{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
 .ai-sep{color:var(--border-mid);font-size:12px;line-height:1}
 .ai-tool{
   font-family:var(--font-mono);font-size:11px;font-weight:400;
@@ -173,9 +156,9 @@ nav.scrolled{border-color:var(--border);background:rgba(8,8,8,.92);backdrop-filt
 .ai-tool:hover{background:rgba(232,213,163,0.13);border-color:rgba(232,213,163,0.35)}
 .ai-more{color:var(--muted);background:transparent;border-color:var(--border);font-style:italic}
 
-
+/* ── MARQUEE ── */
 .marquee-wrap{border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:.9rem 0;overflow:hidden;background:var(--bg2)}
-.marquee-track{display:flex;width:max-content;animation:marquee 24s linear infinite}
+.marquee-track{display:flex;width:max-content;animation:marquee 28s linear infinite}
 .marquee-track:hover{animation-play-state:paused}
 .m-item{
   font-family:var(--font-mono);font-size:9px;font-weight:400;
@@ -194,10 +177,6 @@ section{padding:7rem 3rem}
 }
 .s-label::before{content:'';display:block;width:1.5rem;height:1px;background:var(--accent)}
 
-/* ── ABOUT ── */
-.about{border-top:1px solid var(--border)}
-.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:start}
-
 /* split text lines for scroll reveal */
 .split-line{overflow:hidden;display:block}
 .split-line-inner{
@@ -207,96 +186,103 @@ section{padding:7rem 3rem}
 }
 .split-line-inner.visible{transform:translateY(0)}
 
-.about-hl{
+/* generic reveal */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* ── LAWS (how I think) ── */
+.laws{border-top:1px solid var(--border)}
+.laws-head{display:grid;grid-template-columns:1.25fr 1fr;gap:4rem;align-items:end;margin-bottom:3.5rem}
+.laws-hl{
   font-family:var(--font-display);
-  font-size:clamp(26px,3.2vw,46px);
+  font-size:clamp(34px,4.8vw,72px);
+  font-weight:200;line-height:1.04;letter-spacing:-.015em;color:#f2efea;
+}
+.laws-sub{
+  font-family:var(--font-mono);font-size:12px;font-weight:300;
+  color:var(--muted);line-height:1.9;max-width:400px;justify-self:end;
+}
+.laws-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:1px;background:var(--border);border:1px solid var(--border);
+}
+.law{background:var(--bg);padding:2.6rem 2.4rem;transition:background .25s}
+.law:hover{background:#0c0c0b}
+.law-k{
+  font-family:var(--font-mono);font-size:9px;font-weight:400;
+  color:var(--accent);letter-spacing:.22em;text-transform:uppercase;margin-bottom:1.4rem;
+}
+.law-t{
+  font-family:var(--font-display);font-size:clamp(22px,2.3vw,32px);
+  font-weight:200;line-height:1.2;letter-spacing:-.01em;color:#f2efea;margin-bottom:1rem;
+}
+.law-n{font-family:var(--font-mono);font-size:11px;font-weight:300;color:var(--muted);line-height:1.95;letter-spacing:.01em;max-width:48ch}
+.law-n strong{color:var(--accent-light);font-weight:400}
+
+/* featured law — VOLUME */
+.law.featured{grid-column:1/-1;padding:3.4rem 2.4rem 3.6rem}
+.law.featured .reveal{display:grid;grid-template-columns:1.1fr 1fr;gap:3.5rem;align-items:end}
+.law.featured .law-t{font-size:clamp(32px,4vw,58px);line-height:1.05;margin-bottom:0}
+.law.featured .law-n{max-width:none;font-size:12px}
+
+/* ── STORY ── */
+.story{
+  border-top:1px solid var(--border);
+  background:radial-gradient(ellipse at 50% -10%,rgba(200,169,110,.07),transparent 55%);
+}
+.story-quote{
+  font-family:var(--font-display);
+  font-size:clamp(34px,5.6vw,90px);
+  font-weight:200;font-style:italic;line-height:1.05;letter-spacing:-.02em;
+  color:var(--accent);margin-bottom:5rem;max-width:18ch;
+}
+.story-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:6rem;align-items:start}
+.story-hl{
+  font-family:var(--font-display);
+  font-size:clamp(24px,2.8vw,40px);
   font-weight:200;line-height:1.18;letter-spacing:-.01em;color:#f2efea;
 }
-.about-hl em{font-style:italic;font-weight:200;color:var(--accent)}
-.about-text{
+.story-text{
   font-family:var(--font-mono);font-size:12px;font-weight:300;
   color:var(--muted);line-height:2.1;letter-spacing:.01em;margin-bottom:1.75rem;
-  opacity:0;transform:translateY(20px);
-  transition:opacity .7s,transform .7s;
 }
-.about-text.visible{opacity:1;transform:translateY(0)}
+.story-text strong{color:var(--muted2);font-weight:400}
+.story-text .yr{color:var(--accent);font-weight:400}
+.story-close{
+  font-family:var(--font-display);font-size:clamp(19px,1.9vw,26px);
+  font-weight:200;line-height:1.4;letter-spacing:-.005em;color:#f2efea;
+  padding-top:1.75rem;border-top:1px solid var(--border);margin-top:.5rem;
+}
+.story-close em{font-style:italic;color:var(--accent)}
 
 /* stats */
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;border:1px solid var(--border);margin-top:3rem}
-.stat{padding:1.5rem 1.25rem;border-right:1px solid var(--border)}
-.stat:last-child{border-right:none}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--border);border:1px solid var(--border);margin-top:3rem}
+.stat{padding:1.5rem 1.25rem;background:var(--bg)}
 .stat-n{
   font-family:var(--font-display);font-size:36px;font-weight:200;
   color:var(--accent);letter-spacing:-.02em;line-height:1;margin-bottom:.3rem;
-  opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s;
 }
-.stat-n.visible{opacity:1;transform:translateY(0)}
 .stat-l{font-family:var(--font-mono);font-size:9px;font-weight:400;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
 
 /* ── WORK ── */
 .work{border-top:1px solid var(--border)}
-
-.vid-wrap{
-  width:60%;
-  border:1px solid var(--border);
-  overflow:hidden;
+.work-intro{
+  font-family:var(--font-mono);font-size:12px;font-weight:300;
+  color:var(--muted);line-height:1.9;max-width:560px;margin:-1.5rem auto 3rem;text-align:center;
 }
-.vid-frame{
-  position:relative;width:100%;aspect-ratio:16/9;background:#000;
-}
+.work-intro strong{color:var(--muted2);font-weight:400}
+.vid-row{display:flex;justify-content:center}
+.vid-row + .vid-row{margin-top:2.5rem}
+.vid-wrap{width:60%;border:1px solid var(--border);overflow:hidden}
+.vid-frame{position:relative;width:100%;aspect-ratio:16/9;background:#000}
+.vid-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:none}
 .vid-meta{
   display:flex;align-items:center;justify-content:space-between;gap:1rem;
   padding:1rem 1.25rem;background:var(--surface);
   border-top:1px solid var(--border);flex-wrap:wrap;
 }
-
-
-/* old grid stubs kept for mobile */
-.work-grid{display:grid;grid-template-columns:1fr;border:1px solid var(--border)}
-.work-card{
-  position:relative;overflow:hidden;background:var(--surface);
-  aspect-ratio:16/9;display:flex;flex-direction:column;justify-content:flex-end;
-  padding:1.75rem;text-decoration:none;color:inherit;
-  border-right:1px solid var(--border);
-  opacity:0;transform:translateY(30px);transition:opacity .7s,transform .7s,background .3s;
-}
-.work-card.visible{opacity:1;transform:translateY(0)}
-.work-card:hover{background:rgba(30,28,24,.98)}
-.card-media{position:absolute;inset:0;overflow:hidden}
-.card-video{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .4s}
-.card-video[src]{opacity:1}
-.card-placeholder{
-  position:absolute;inset:0;display:flex;flex-direction:column;
-  align-items:center;justify-content:center;
-  font-family:var(--font-mono);font-size:9px;font-weight:400;
-  color:var(--muted);letter-spacing:.15em;text-transform:uppercase;
-  border:1px dashed rgba(255,255,255,.06);margin:1.25rem;gap:.75rem;transition:border-color .3s;
-}
-.card-placeholder svg{opacity:.18;width:28px;height:28px}
-.work-card:hover .card-placeholder{border-color:rgba(200,169,110,.25)}
-
-.card-num{
-  position:absolute;top:1.5rem;left:1.75rem;
-  font-family:var(--font-mono);font-size:9px;font-weight:400;
-  color:var(--muted);letter-spacing:.14em;
-}
-.card-arrow{
-  position:absolute;top:1.5rem;right:1.75rem;
-  font-size:16px;color:var(--accent);
-  opacity:0;transform:translate(-4px,4px);transition:all .3s;
-}
-.work-card:hover .card-arrow{opacity:1;transform:translate(0,0)}
-
-.card-info{
-  position:relative;z-index:2;
-  padding:2.5rem 0 0;
-  transform:translateY(8px);opacity:0;transition:all .35s;
-  background:linear-gradient(to top,rgba(8,8,8,.96) 0%,transparent 100%);
-  margin:0 -1.75rem -1.75rem;padding:2rem 1.75rem 1.75rem;
-}
-.work-card:hover .card-info{transform:translateY(0);opacity:1}
-
-.card-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.75rem}
+.vid-meta > div{display:flex;flex-direction:column;gap:.3rem}
+.card-tags{display:flex;flex-wrap:wrap;gap:.4rem}
 .tag{
   font-family:var(--font-mono);font-size:8px;font-weight:400;
   letter-spacing:.12em;text-transform:uppercase;
@@ -304,37 +290,19 @@ section{padding:7rem 3rem}
   border:1px solid rgba(200,169,110,.12);
 }
 .card-title{
-  font-family:var(--font-display);font-size:16px;font-weight:300;
-  letter-spacing:-.005em;margin-bottom:.2rem;color:#f2efea;
+  font-family:var(--font-display);font-size:15px;font-weight:300;
+  letter-spacing:-.005em;color:#f2efea;
 }
 .card-sub{font-family:var(--font-mono);font-size:10px;font-weight:300;color:var(--muted);letter-spacing:.02em}
 
-/* ── WHAT I DO (services) ── */
-.services{border-top:1px solid var(--border)}
-.services-list{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;border:1px solid var(--border)}
-.svc{
-  padding:2rem 1.75rem;border-right:1px solid var(--border);
-  opacity:0;transform:translateY(20px);transition:opacity .6s,transform .6s,background .25s;
-}
-.svc:last-child{border-right:none}
-.svc.visible{opacity:1;transform:translateY(0)}
-.svc:hover{background:rgba(200,169,110,.03)}
-.svc-num{font-family:var(--font-mono);font-size:9px;color:var(--accent);letter-spacing:.12em;margin-bottom:1.25rem}
-.svc-title{
-  font-family:var(--font-display);font-size:18px;font-weight:300;
-  color:#f2efea;letter-spacing:-.01em;margin-bottom:.75rem;line-height:1.2;
-}
-.svc-desc{font-family:var(--font-mono);font-size:11px;font-weight:300;color:var(--muted);line-height:1.9;letter-spacing:.01em}
-
-/* ── EXPERIENCE ── */
+/* ── PROOF (track record) ── */
 .experience{border-top:1px solid var(--border)}
 .exp-item{
   display:grid;grid-template-columns:220px 1fr;gap:3rem;
   padding:2.5rem 0;border-bottom:1px solid var(--border);
-  opacity:0;transform:translateY(20px);transition:opacity .7s,transform .7s,background .2s;
+  transition:background .2s;
 }
 .exp-item:first-child{border-top:1px solid var(--border)}
-.exp-item.visible{opacity:1;transform:translateY(0)}
 .exp-item:hover{background:rgba(255,255,255,.008)}
 .exp-period{font-family:var(--font-mono);font-size:10px;font-weight:400;color:var(--muted);letter-spacing:.1em;margin-bottom:.5rem}
 .exp-co{font-family:var(--font-mono);font-size:10px;font-weight:400;color:var(--accent);letter-spacing:.04em;line-height:1.7}
@@ -350,24 +318,15 @@ section{padding:7rem 3rem}
 }
 .exp-bullets li::before{content:'→';position:absolute;left:0;color:var(--accent);font-size:9px;top:3px}
 .exp-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1rem}
-
-/* ── SKILLS ── */
-.skills{border-top:1px solid var(--border)}
-.skills-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;border:1px solid var(--border)}
-.skill-block{
-  padding:2rem 1.75rem;border-right:1px solid var(--border);border-bottom:1px solid var(--border);
-  opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s,background .25s;
+.tools-line{
+  font-family:var(--font-mono);font-size:10px;font-weight:300;color:var(--muted);
+  letter-spacing:.06em;margin-top:2.5rem;line-height:2;
 }
-.skill-block:nth-child(even){border-right:none}
-.skill-block.visible{opacity:1;transform:translateY(0)}
-.skill-block:hover{background:rgba(200,169,110,.025)}
-.skill-title{font-family:var(--font-display);font-size:14px;font-weight:300;color:var(--accent);margin-bottom:.75rem}
-.skill-list{font-family:var(--font-mono);font-size:11px;font-weight:300;color:var(--muted);line-height:2;letter-spacing:.01em}
+.tools-line strong{color:var(--muted2);font-weight:400;letter-spacing:.14em;text-transform:uppercase;font-size:9px;margin-right:.75rem}
 
 /* ── CONTACT ── */
 .contact{border-top:1px solid var(--border);text-align:center;padding:9rem 3rem}
-.contact-eye{font-family:var(--font-mono);font-size:9px;font-weight:400;color:var(--muted);letter-spacing:.22em;text-transform:uppercase;margin-bottom:2.5rem;opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}
-.contact-eye.visible{opacity:1;transform:translateY(0)}
+.contact-eye{font-family:var(--font-mono);font-size:9px;font-weight:400;color:var(--muted);letter-spacing:.22em;text-transform:uppercase;margin-bottom:2.5rem}
 .contact-hl{
   font-family:var(--font-display);font-size:clamp(40px,6.5vw,88px);
   font-weight:200;letter-spacing:-.02em;line-height:1.05;
@@ -386,22 +345,35 @@ footer p{font-family:var(--font-mono);font-size:9px;font-weight:400;color:var(--
 @keyframes scrollDown{0%{top:-100%}100%{top:100%}}
 @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
-/* ── MOBILE ── */
+@media(prefers-reduced-motion:reduce){
+  .hero-eyebrow,.hero-name,.hero-bottom,.hero-ai,.scroll-ind{opacity:1;animation:none}
+  .scroll-line::after,.marquee-track{animation:none}
+  .split-line-inner,.reveal{opacity:1;transform:none;transition:none}
+}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .laws-head{grid-template-columns:1fr;gap:1.5rem}
+  .laws-sub{justify-self:start}
+  .law.featured .reveal{grid-template-columns:1fr;gap:1.5rem}
+  .story-grid{grid-template-columns:1fr;gap:3rem}
+  .story-quote{max-width:none}
+}
 @media(max-width:768px){
   nav{padding:1.2rem 1.5rem}
-  .nav-links,.nav-hire{display:none}
+  .nav-links{display:none}
   .hero{padding:0 1.5rem 3.5rem}
-  .coin-face{width:52px;height:52px;font-size:20px}
-  .coin-ae{left:4%}.coin-fig{left:76%}.coin-ps{left:6%;top:58%}.coin-pr{left:72%;top:55%}.coin-ai{left:42%}
+  .hero-bottom{flex-direction:column;align-items:flex-start;gap:2rem}
+  .hero-actions{align-items:flex-start}
+  .scroll-ind{display:none}
   section{padding:4.5rem 1.5rem}
-  .about-grid{grid-template-columns:1fr;gap:2.5rem}
-  .stats{grid-template-columns:1fr}.stat{border-right:none;border-bottom:1px solid var(--border)}
+  .laws-grid{grid-template-columns:1fr}
+  .law,.law.featured{padding:2rem 1.5rem}
+  .story-quote{margin-bottom:3rem}
+  .stats{grid-template-columns:1fr}
   .vid-wrap{width:100%}
-  .work-grid{grid-template-columns:1fr}
-  .work-card{aspect-ratio:4/3;border-right:none;border-bottom:1px solid var(--border)}
-  .services-list{grid-template-columns:1fr}.svc{border-right:none}
   .exp-item{grid-template-columns:1fr;gap:.75rem}
-  .skills-grid{grid-template-columns:1fr}.skill-block:nth-child(even){border-right:none}
+  .contact{padding:6rem 1.5rem}
   footer{flex-direction:column;gap:.5rem;text-align:center}
 }
 </style>
@@ -412,39 +384,34 @@ footer p{font-family:var(--font-mono);font-size:9px;font-weight:400;color:var(--
 
 <!-- NAV -->
 <nav id="nav">
-  <a href="#" class="nav-logo">DL / 2025</a>
+  <a href="#" class="nav-logo">DL / 2026</a>
   <ul class="nav-links">
+    <li><a href="#laws">How I think</a></li>
+    <li><a href="#story">Story</a></li>
     <li><a href="#work">Work</a></li>
-    <li><a href="#services">Services</a></li>
-    <li><a href="#experience">Experience</a></li>
-    <li><a href="#skills">Skills</a></li>
+    <li><a href="#proof">Proof</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
-  <a href="https://mail.google.com/mail/?view=cm&to=lakheradhruv19@gmail.com" target="_blank" class="nav-hire">Hire me →</a>
+  <a href="https://mail.google.com/mail/?view=cm&to=lakheradhruv19@gmail.com" target="_blank" rel="noopener" class="nav-hire">Let's talk →</a>
 </nav>
 
-<!-- HERO -->
+<!-- HERO — who I am -->
 <section class="hero" id="home">
-
-
-
-
-  <p class="hero-eyebrow">Motion Designer · Marketing Strategist · Branding · UI/UX</p>
+  <p class="hero-eyebrow">Business first · Craft second · Volume always</p>
   <h1 class="hero-name">DHRUV<br/>LAKHERA</h1>
   <div class="hero-bottom">
     <p class="hero-desc">
-      Currently designing pharma motion graphics at <strong>SynthioLabs (YC X25)</strong>.<br/>
-      5 years across After Effects, Figma, and Premiere Pro —<br/>
-      at the intersection of design craft and marketing strategy.
+      I spent six years making things move — <strong>motion, brand, AI video</strong>, inside YC-backed startups and my own agency. And every one of those years I was really studying the thing behind the work: why one business catches fire and a better one quietly dies.<br/><br/>
+      My answer: <span class="q">business is a nature thing.</span> Seasons, floods, forest fires, seeds. Learn the laws, and you stop guessing.
     </p>
     <div class="hero-actions">
-      <a href="#work" class="btn">View work ↓</a>
-      <a href="https://mail.google.com/mail/?view=cm&to=lakheradhruv19@gmail.com" target="_blank" class="btn btn-ghost">Get in touch →</a>
+      <a href="#laws" class="btn">The laws ↓</a>
+      <a href="#proof" class="btn btn-ghost">The proof ↓</a>
     </div>
   </div>
 
-  <div class="hero-ai" style="opacity:0;animation:fadeUp .8s .9s forwards">
-    <span class="hero-ai-label">AI-augmented workflow</span>
+  <div class="hero-ai">
+    <span class="hero-ai-label">AI I use daily</span>
     <div class="hero-ai-tools">
       <span class="ai-tool">Claude</span>
       <span class="ai-sep">·</span>
@@ -470,141 +437,185 @@ footer p{font-family:var(--font-mono);font-size:9px;font-weight:400;color:var(--
 <!-- MARQUEE -->
 <div class="marquee-wrap" aria-hidden="true">
   <div class="marquee-track">
-    <span class="m-item">After Effects</span><span class="m-item">Motion Design</span>
-    <span class="m-item">UI Animation</span><span class="m-item">Figma</span>
-    <span class="m-item">Brand Systems</span><span class="m-item">Premiere Pro</span>
-    <span class="m-item">Content Strategy</span><span class="m-item">YC-backed</span>
-    <span class="m-item">Pharma Explainers</span><span class="m-item">300+ Projects</span>
-    <span class="m-item">A/B Testing</span><span class="m-item">Kinetic Typography</span>
-    <span class="m-item">Photoshop</span><span class="m-item">Illustrator</span>
-    <span class="m-item">After Effects</span><span class="m-item">Motion Design</span>
-    <span class="m-item">UI Animation</span><span class="m-item">Figma</span>
-    <span class="m-item">Brand Systems</span><span class="m-item">Premiere Pro</span>
-    <span class="m-item">Content Strategy</span><span class="m-item">YC-backed</span>
-    <span class="m-item">Pharma Explainers</span><span class="m-item">300+ Projects</span>
-    <span class="m-item">A/B Testing</span><span class="m-item">Kinetic Typography</span>
-    <span class="m-item">Photoshop</span><span class="m-item">Illustrator</span>
+    <span class="m-item">Volume over perfection</span><span class="m-item">Business is a nature thing</span>
+    <span class="m-item">Seasons</span><span class="m-item">Water</span>
+    <span class="m-item">Fire</span><span class="m-item">Roots</span>
+    <span class="m-item">Startups</span><span class="m-item">AI video</span>
+    <span class="m-item">Motion design</span><span class="m-item">Brand systems</span>
+    <span class="m-item">200K+ followers grown</span><span class="m-item">300+ projects</span>
+    <span class="m-item">YC-backed</span><span class="m-item">Founder</span>
+    <span class="m-item">Volume over perfection</span><span class="m-item">Business is a nature thing</span>
+    <span class="m-item">Seasons</span><span class="m-item">Water</span>
+    <span class="m-item">Fire</span><span class="m-item">Roots</span>
+    <span class="m-item">Startups</span><span class="m-item">AI video</span>
+    <span class="m-item">Motion design</span><span class="m-item">Brand systems</span>
+    <span class="m-item">200K+ followers grown</span><span class="m-item">300+ projects</span>
+    <span class="m-item">YC-backed</span><span class="m-item">Founder</span>
   </div>
 </div>
 
-<!-- ABOUT -->
-<section class="about" id="about">
-  <p class="s-label">About</p>
-  <div class="about-grid">
-    <div>
-      <h2 class="about-hl">
-        <span class="split-line"><span class="split-line-inner">I animate products</span></span>
-        <span class="split-line"><span class="split-line-inner">for startups that</span></span>
-        <span class="split-line"><span class="split-line-inner">move fast.</span></span>
-        <span class="split-line"><span class="split-line-inner" style="font-size:clamp(16px,1.8vw,26px);color:var(--muted);font-weight:300;margin-top:.5rem">Clean UI motion for modern</span></span>
-        <span class="split-line"><span class="split-line-inner" style="font-size:clamp(16px,1.8vw,26px);color:var(--muted);font-weight:300">tech &amp; AI companies.</span></span>
-      </h2>
+<!-- HOW I THINK — the laws -->
+<section class="laws" id="laws">
+  <p class="s-label">How I think</p>
+  <div class="laws-head">
+    <h2 class="laws-hl">
+      <span class="split-line"><span class="split-line-inner">Business is</span></span>
+      <span class="split-line"><span class="split-line-inner">a nature thing.</span></span>
+    </h2>
+    <p class="laws-sub reveal">Markets don't read strategy decks. They follow the same laws as forests, rivers and weather. These are the ones I bet on — and the ones that have paid me back every time.</p>
+  </div>
+
+  <div class="laws-grid">
+    <div class="law featured">
+      <div class="reveal">
+        <div>
+          <p class="law-k">Seeds</p>
+          <p class="law-t">Volume beats perfection.<br/>Every single time.</p>
+        </div>
+        <p class="law-n">A tree doesn't drop one perfect seed. It drops ten thousand good-enough ones and lets the ground decide. That's the whole game: <strong>ship at volume, let the market pick the winner, then pour everything into what grew.</strong> Perfect is what people do when they're scared to find out.</p>
+      </div>
     </div>
-    <div>
-      <p class="about-text">Started as a freelance video editor in 2020. Spent 4 years obsessing over craft — After Effects expressions, brand animation, kinetic typography — until clients stopped asking for edits and started asking for full motion systems.</p>
-      <p class="about-text" style="transition-delay:.1s">Founded CContent Mastery, a personal branding agency where I grew a client from 0 to 100K followers in 5 months as a solo operator. Built reusable motion template libraries that cut production time by 70%.</p>
-      <p class="about-text" style="transition-delay:.2s">Now at SynthioLabs (YC X25), making pharma explainers that distil complex clinical concepts into 60-second stories — increasing view duration by 40% and accelerating campaign turnaround by 35%.</p>
-      <div class="stats">
-        <div class="stat"><div class="stat-n" style="transition-delay:.1s">5+</div><div class="stat-l">Years exp.</div></div>
-        <div class="stat"><div class="stat-n" style="transition-delay:.2s">300+</div><div class="stat-l">Projects</div></div>
-        <div class="stat"><div class="stat-n" style="transition-delay:.3s">200K+</div><div class="stat-l">Followers grown</div></div>
+    <div class="law">
+      <div class="reveal" style="transition-delay:.08s">
+        <p class="law-k">Seasons</p>
+        <p class="law-t">Winter is not a bug.</p>
+        <p class="law-n">Nothing grows all year. Dead months, quiet inboxes, zero replies — that's when roots go deeper. The businesses that die in winter are the ones that only ever learned to be summer.</p>
+      </div>
+    </div>
+    <div class="law">
+      <div class="reveal" style="transition-delay:.16s">
+        <p class="law-k">Water</p>
+        <p class="law-t">Attention moves like water.</p>
+        <p class="law-n">Water takes the easiest path. So does attention. Don't fight the current — find where it's already flowing and dig the channel in front of it.</p>
+      </div>
+    </div>
+    <div class="law">
+      <div class="reveal" style="transition-delay:.24s">
+        <p class="law-k">Fire</p>
+        <p class="law-t">Fire is a strategy.</p>
+        <p class="law-n">Wildfire clears the floor so new growth gets light. Kill what isn't growing — the project, the offer, the pretty thing nobody clicks. Do it fast, before it takes the forest with it.</p>
+      </div>
+    </div>
+    <div class="law">
+      <div class="reveal" style="transition-delay:.32s">
+        <p class="law-k">Roots</p>
+        <p class="law-t">The moat is underground.</p>
+        <p class="law-n">Everyone copies the leaves — the interface, the look, the launch. Nobody can copy the roots: the reps, the judgement, the systems it took years to earn. Grow roots.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- SELECTED WORK -->
+<!-- STORY -->
+<section class="story" id="story">
+  <p class="s-label">Story</p>
+  <h2 class="story-quote">
+    <span class="split-line"><span class="split-line-inner">The darker the night,</span></span>
+    <span class="split-line"><span class="split-line-inner">the brighter the morning.</span></span>
+  </h2>
+  <div class="story-grid">
+    <div>
+      <h3 class="story-hl">
+        <span class="split-line"><span class="split-line-inner">I go by that line</span></span>
+        <span class="split-line"><span class="split-line-inner">because I've needed it.</span></span>
+      </h3>
+      <div class="stats reveal" style="transition-delay:.2s">
+        <div class="stat"><div class="stat-n">6</div><div class="stat-l">Years of roots</div></div>
+        <div class="stat"><div class="stat-n">300+</div><div class="stat-l">Seeds shipped</div></div>
+        <div class="stat"><div class="stat-n">200K+</div><div class="stat-l">Followers grown</div></div>
+        <div class="stat"><div class="stat-n">3</div><div class="stat-l">Startups, from inside</div></div>
+      </div>
+    </div>
+    <div>
+      <p class="story-text reveal"><span class="yr">2020.</span> One laptop. Zero clients. I edited videos for anyone who'd reply and said yes to everything — three hundred projects' worth of yes. Each one was a seed. Most went nowhere. Enough of them grew.</p>
+      <p class="story-text reveal" style="transition-delay:.1s"><span class="yr">2024.</span> I stopped waiting for clients and built the thing that finds them. <strong>CContent Mastery</strong> — one operator, zero funding. One client went from 0 to 100K followers in five months; the roster crossed 200K+. Not with one perfect video. With hundreds of good-enough ones — tested, cut, shipped again. Volume found the winners. I poured fuel on them.</p>
+      <p class="story-text reveal" style="transition-delay:.2s"><span class="yr">2025–26.</span> I wanted to see how the fast ones do it, so I went inside: <strong>Doctor Droid (YC W23)</strong>, <strong>SynthioLabs (YC X25)</strong>, then a Creative Director seat at <strong>CrazeHQ</strong>, an AI short-form video startup. The winners weren't the most talented rooms. They were the rooms with the shortest loop between an idea and the market. Ship, watch, kill, repeat. Nature, again.</p>
+      <p class="story-close reveal" style="transition-delay:.3s">There have been nights since. There will be more. I stopped fearing them the day I understood what they're for. Bamboo sits underground for years, then grows two feet a day. <em>Six years of roots. I'm in the two-feet-a-day part now.</em></p>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
 <section class="work" id="work">
-  <p class="s-label">Selected work</p>
+  <p class="s-label">Work</p>
+  <p class="work-intro reveal">The craft is real. It's just not the point. <strong>Two pieces</strong> — one made inside a YC pharma startup, one made almost entirely with AI.</p>
 
-  <div style="display:flex;justify-content:center">
+  <div class="vid-row">
     <div class="vid-wrap">
-
       <div class="vid-frame">
         <iframe
           src="https://player.vimeo.com/video/1195110812?autoplay=0&loop=1&title=0&byline=0&portrait=0&color=c8a96e"
-          style="position:absolute;inset:0;width:100%;height:100%;border:none"
+          title="SynthioLabs — pharma explainer motion graphics"
           allow="autoplay; fullscreen; picture-in-picture"
           allowfullscreen>
         </iframe>
       </div>
-
       <div class="vid-meta">
-        <div style="display:flex;flex-direction:column;gap:.3rem">
-          <div class="card-tags" style="margin:0">
+        <div>
+          <div class="card-tags">
             <span class="tag">Motion Graphics</span>
             <span class="tag">After Effects</span>
             <span class="tag">Pharma</span>
             <span class="tag">UI Animation</span>
           </div>
-          <p class="card-title" style="font-size:15px">Latest Work — SynthioLabs</p>
-          <p class="card-sub">Expression-driven pharma explainers · 40% higher view duration</p>
+          <p class="card-title">SynthioLabs (YC X25) — pharma explainers</p>
+          <p class="card-sub">Expression-driven motion system · 40% higher view duration</p>
         </div>
       </div>
-
     </div>
   </div>
 
-  <div style="display:flex;justify-content:center;margin-top:2.5rem">
+  <div class="vid-row">
     <div class="vid-wrap">
-
       <div class="vid-frame">
         <iframe
           src="https://player.vimeo.com/video/1195114215?autoplay=0&loop=1&title=0&byline=0&portrait=0&color=c8a96e"
-          style="position:absolute;inset:0;width:100%;height:100%;border:none"
+          title="AI-generated short film"
           allow="autoplay; fullscreen; picture-in-picture"
           allowfullscreen>
         </iframe>
       </div>
-
       <div class="vid-meta">
-        <div style="display:flex;flex-direction:column;gap:.3rem">
-          <div class="card-tags" style="margin:0">
+        <div>
+          <div class="card-tags">
             <span class="tag">AI Generated</span>
             <span class="tag">Short Film</span>
             <span class="tag">Claude</span>
             <span class="tag">Motion</span>
           </div>
-          <p class="card-title" style="font-size:15px">AI Generated Short Film</p>
+          <p class="card-title">AI-generated short film</p>
           <p class="card-sub">Concept, direction &amp; motion — AI-augmented production</p>
         </div>
       </div>
-
-    </div>
-  </div>
-
-</section>
-
-<!-- WHAT I DO -->
-<section class="services" id="services">
-  <p class="s-label">What I do</p>
-  <div class="services-list">
-    <div class="svc" style="transition-delay:0s">
-      <p class="svc-num">01</p>
-      <p class="svc-title">Motion Design &amp; Animation</p>
-      <p class="svc-desc">After Effects expression-driven animations, kinetic typography, 2D/3D motion, modular template systems, and broadcast-ready motion graphics.</p>
-    </div>
-    <div class="svc" style="transition-delay:.1s">
-      <p class="svc-num">02</p>
-      <p class="svc-title">UI Animation &amp; Micro-interactions</p>
-      <p class="svc-desc">Interface animations, scroll-driven effects, prototype transitions, Lottie animations, and interaction design that brings products to life.</p>
-    </div>
-    <div class="svc" style="transition-delay:.2s">
-      <p class="svc-num">03</p>
-      <p class="svc-title">Brand &amp; Marketing Strategy</p>
-      <p class="svc-desc">Brand systems, Figma design systems, content strategy, hook testing, A/B analysis, and full-funnel motion content for social and campaigns.</p>
     </div>
   </div>
 </section>
 
-<!-- EXPERIENCE -->
-<section class="experience" id="experience">
-  <p class="s-label">Experience</p>
+<!-- PROOF -->
+<section class="experience" id="proof">
+  <p class="s-label">Proof</p>
   <div>
 
-    <div class="exp-item" style="transition-delay:0s">
+    <div class="exp-item reveal">
       <div>
-        <p class="exp-period">Sep 2025 – Present</p>
+        <p class="exp-period">Jun 2026 – Sep 2026</p>
+        <p class="exp-co">CrazeHQ<br/>AI short-form video</p>
+      </div>
+      <div>
+        <p class="exp-role">Creative Director</p>
+        <p class="exp-note">Mumbai, India</p>
+        <ul class="exp-bullets">
+          <li>Owned creative across brand, content and product marketing — a dark-theme rebrand, a founder personal-brand content strategy, and demo reels for the AI video agent.</li>
+          <li>Translated motion design into engineering-ready specs for the AI motion agent: easing curves, spring physics, stagger timing, four named motion presets and a JSON output schema.</li>
+          <li>Ran pre-launch user research outreach with creators and content heads.</li>
+        </ul>
+        <div class="exp-tags"><span class="tag">Creative Direction</span><span class="tag">AI Video</span><span class="tag">Content Strategy</span><span class="tag">Brand</span></div>
+      </div>
+    </div>
+
+    <div class="exp-item reveal" style="transition-delay:.06s">
+      <div>
+        <p class="exp-period">Sep 2025 – Jun 2026</p>
         <p class="exp-co">SynthioLabs<br/>YC X25 · Pioneer Fund · Peak XV</p>
       </div>
       <div>
@@ -620,7 +631,7 @@ footer p{font-family:var(--font-mono);font-size:9px;font-weight:400;color:var(--
       </div>
     </div>
 
-    <div class="exp-item" style="transition-delay:.08s">
+    <div class="exp-item reveal" style="transition-delay:.12s">
       <div>
         <p class="exp-period">May 2025 – Jul 2025</p>
         <p class="exp-co">Doctor Droid<br/>YC W23 · Accel</p>
@@ -637,7 +648,7 @@ footer p{font-family:var(--font-mono);font-size:9px;font-weight:400;color:var(--
       </div>
     </div>
 
-    <div class="exp-item" style="transition-delay:.16s">
+    <div class="exp-item reveal" style="transition-delay:.18s">
       <div>
         <p class="exp-period">May 2024 – Apr 2025</p>
         <p class="exp-co">CContent Mastery<br/>Bootstrapped · Sole operator</p>
@@ -654,7 +665,7 @@ footer p{font-family:var(--font-mono);font-size:9px;font-weight:400;color:var(--
       </div>
     </div>
 
-    <div class="exp-item" style="transition-delay:.24s">
+    <div class="exp-item reveal" style="transition-delay:.24s">
       <div>
         <p class="exp-period">Jun 2020 – Jun 2024</p>
         <p class="exp-co">Independent<br/>Freelance · India</p>
@@ -672,51 +683,26 @@ footer p{font-family:var(--font-mono);font-size:9px;font-weight:400;color:var(--
     </div>
 
   </div>
-</section>
-
-<!-- SKILLS -->
-<section class="skills" id="skills">
-  <p class="s-label">Skills</p>
-  <div class="skills-grid">
-    <div class="skill-block" style="transition-delay:0s">
-      <p class="skill-title">Motion &amp; Animation</p>
-      <p class="skill-list">After Effects (expressions, rigging, pre-comps)<br/>2D/3D animation · Kinetic typography<br/>UI animation &amp; micro-interactions<br/>VFX · Modular motion systems</p>
-    </div>
-    <div class="skill-block" style="transition-delay:.08s">
-      <p class="skill-title">Design &amp; Brand Systems</p>
-      <p class="skill-list">Figma (design systems, component libraries)<br/>Adobe Illustrator · Photoshop<br/>Brand style guides<br/>Product marketing visuals</p>
-    </div>
-    <div class="skill-block" style="transition-delay:.16s">
-      <p class="skill-title">Video &amp; Post-production</p>
-      <p class="skill-list">Premiere Pro<br/>Colour grading · Sound design<br/>Multi-track editing<br/>Motion template systems</p>
-    </div>
-    <div class="skill-block" style="transition-delay:.24s">
-      <p class="skill-title">Strategy &amp; Analytics</p>
-      <p class="skill-list">Content strategy · A/B testing<br/>Hook testing · Thumbnail analysis<br/>Narrative pacing<br/>Personal branding</p>
-    </div>
-  </div>
+  <p class="tools-line reveal"><strong>Tools</strong> After Effects · Figma · Premiere Pro · Blender · Illustrator · Photoshop · Claude · ChatGPT · ElevenLabs · Adobe Firefly</p>
 </section>
 
 <!-- CONTACT -->
 <section class="contact" id="contact">
-  <p class="contact-eye">Available for full-time &amp; contract work</p>
-  <div class="split-line" style="display:block">
-    <h2 class="contact-hl">
-      <span class="split-line"><span class="split-line-inner">Let's make</span></span>
-      <span class="split-line"><span class="split-line-inner">something</span></span>
-      <span class="split-line"><span class="split-line-inner"><em>worth watching.</em></span></span>
-    </h2>
-  </div>
+  <p class="contact-eye reveal">Founders, operators, and anyone building through a winter</p>
+  <h2 class="contact-hl">
+    <span class="split-line"><span class="split-line-inner">Let's build</span></span>
+    <span class="split-line"><span class="split-line-inner">something</span></span>
+    <span class="split-line"><span class="split-line-inner"><em>that grows.</em></span></span>
+  </h2>
   <div class="contact-links">
-    <a href="https://mail.google.com/mail/?view=cm&to=lakheradhruv19@gmail.com" target="_blank" class="btn">Email me →</a>
-    <a href="https://www.linkedin.com/in/dhruv-lakhera-23145226a/" target="_blank" class="btn btn-ghost">LinkedIn ↗</a>
-    <a href="#" class="btn btn-ghost">Portfolio ↗</a>
+    <a href="https://mail.google.com/mail/?view=cm&to=lakheradhruv19@gmail.com" target="_blank" rel="noopener" class="btn">Email me →</a>
+    <a href="https://www.linkedin.com/in/dhruv-lakhera-23145226a/" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn ↗</a>
   </div>
 </section>
 
 <footer>
-  <p>© 2025 Dhruv Lakhera</p>
-  <p>Motion Designer &amp; Marketing Strategist · YC-backed · Dehradun, India</p>
+  <p>© 2026 Dhruv Lakhera</p>
+  <p>Business is a nature thing · Volume over perfection · Mumbai, India</p>
 </footer>
 
 <script>
@@ -727,52 +713,22 @@ window.addEventListener('scroll',()=>{
   const pct=window.scrollY/(document.body.scrollHeight-window.innerHeight)*100;
   bar.style.width=Math.min(pct,100)+'%';
   nav.classList.toggle('scrolled',window.scrollY>60);
-});
+},{passive:true});
 
-
-
-// ── SCROLL REVEAL ──
+// ── SCROLL REVEAL (one observer for everything) ──
 const io=new IntersectionObserver(entries=>{
   entries.forEach(e=>{
     if(!e.isIntersecting)return;
     const el=e.target;
-    // split lines
+    if(el.classList.contains('reveal'))el.classList.add('visible');
     el.querySelectorAll('.split-line-inner').forEach((ln,i)=>{
       setTimeout(()=>ln.classList.add('visible'),i*110);
     });
-    // generic reveal classes
-    if(el.classList.contains('about-text')||
-       el.classList.contains('stat-n')||
-       el.classList.contains('work-card')||
-       el.classList.contains('svc')||
-       el.classList.contains('exp-item')||
-       el.classList.contains('skill-block')||
-       el.classList.contains('contact-eye')){
-      el.classList.add('visible');
-    }
     io.unobserve(el);
   });
 },{threshold:0.12});
 
-document.querySelectorAll(
-  '.about-text,.stat-n,.work-card,.svc,.exp-item,.skill-block,.contact-eye'
-).forEach(el=>io.observe(el));
-
-// observe about headline container for split lines
-document.querySelectorAll('.about-hl,.contact-hl').forEach(el=>io.observe(el));
-
-// ── CONTACT headline split observe ──
-const ioFull=new IntersectionObserver(entries=>{
-  entries.forEach(e=>{
-    if(!e.isIntersecting)return;
-    e.target.querySelectorAll('.split-line-inner').forEach((ln,i)=>{
-      setTimeout(()=>ln.classList.add('visible'),i*120);
-    });
-    ioFull.unobserve(e.target);
-  });
-},{threshold:0.1});
-document.querySelectorAll('.contact').forEach(el=>ioFull.observe(el));
-
+document.querySelectorAll('.reveal,.laws-hl,.story-quote,.story-hl,.contact-hl').forEach(el=>io.observe(el));
 </script>
 </body>
 </html>
